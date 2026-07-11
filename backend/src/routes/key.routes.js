@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/key.controller');
+const { protect } = require('../middleware/auth.middleware');
+router.use(protect);
+router.post('/', ctrl.createGroup);
+router.get('/', ctrl.getGroups);
+router.get('/:id', ctrl.getGroup);
+router.post('/:id/rotate', ctrl.rotateKey);
+router.delete('/:id', ctrl.deleteGroup);
+module.exports = router;

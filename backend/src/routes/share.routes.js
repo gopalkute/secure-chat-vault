@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/share.controller');
+const { protect } = require('../middleware/auth.middleware');
+router.get('/access/:token', ctrl.accessShareLink);
+router.use(protect);
+router.post('/', ctrl.createShareLink);
+router.get('/', ctrl.getShareLinks);
+router.delete('/:id/revoke', ctrl.revokeShareLink);
+router.delete('/:id', ctrl.deleteShareLink);
+module.exports = router;

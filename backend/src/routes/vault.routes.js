@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/vault.controller');
+const { protect } = require('../middleware/auth.middleware');
+router.use(protect);
+router.post('/', ctrl.uploadVaultFile);
+router.post('/bulk-delete', ctrl.bulkDeleteVaultFiles);
+router.get('/', ctrl.getVaultFiles);
+router.get('/:id', ctrl.getVaultFile);
+router.put('/:id', ctrl.updateVaultFile);
+router.delete('/:id', ctrl.deleteVaultFile);
+module.exports = router;

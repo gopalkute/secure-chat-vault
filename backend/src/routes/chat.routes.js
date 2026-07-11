@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/chat.controller');
+const { protect } = require('../middleware/auth.middleware');
+router.use(protect);
+router.post('/import', ctrl.importChat);
+router.get('/', ctrl.getChats);
+router.get('/:id', ctrl.getChat);
+router.put('/:id', ctrl.updateChat);
+router.delete('/:id', ctrl.deleteChat);
+module.exports = router;

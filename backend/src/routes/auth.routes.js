@@ -1,0 +1,17 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/auth.controller');
+const { protect } = require('../middleware/auth.middleware');
+const rateLimit = require('express-rate-limit');
+const authLimiter = rateLimit({ windowMs:15*60*1000, max:10, message:{success:false,message:'Too many attempts'} });
+router.post('/register', ctrl.register);
+router.post('/login', authLimiter, ctrl.login);
+router.post('/verify-otp', ctrl.verifyOTP);
+router.post('/refresh', ctrl.refreshToken);
+router.post('/forgot-password', ctrl.forgotPassword);
+router.post('/reset-password', ctrl.resetPassword);
+router.post('/send-otp', protect, ctrl.sendActionOTP);
+router.post('/toggle-2fa', protect, ctrl.toggle2FA);
+router.get('/me', protect, ctrl.getMe);
+router.put('/me', protect, ctrl.updateMe);
+router.post('/change-password', protect, ctrl.changePassword);
+module.exports = router;
